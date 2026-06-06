@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur d'EDT Pro</title>
+    <link rel="stylesheet" href="src/css/style.css?v=2">
+    <link rel="stylesheet" href="src/css/output.css?v=1">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.css">
+    <link rel="icon" type="image/png" href="../assets/templates/square_logo.png">
+</head>
+
+<body class="min-h-screen">
+    <div class="max-w-7xl mx-auto px-3 py-4 content_gen">
+        <div class="float_button">
+            <a href="not-found.html" class="float_btn">
+                <i class="fas fa-phone"></i>
+            </a>
+        </div>
+        <div class="text-center mb-10">
+            <img src="assets/templates/logo.jpg" alt="logo"
+                class="w-[100px] h-[100px] object-cover object-center flex m-auto rounded-[25px] mb-5">
+            <h1 class="text-4xl font-extrabold text-blue-600 mb-2 uppercase tracking-[3px]">EDT Generator</h1>
+            <p class="text-gray-400">Créez facilement votre emploi du temps professionnel</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <div class="edt-card rounded-3xl p-8">
+                <h2 class="text-2xl font-semibold mb-4 text-blue-700">Paramètres</h2>
+                <p class="text-justify mb-3"><span class="text-red-500">*</span> Si cela est possible, veuillez utiliser
+                    une version abrégée du nom de l’EDT afin de faciliter la lecture et la présentation.</p>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Logo</label>
+                        <div class="flex items-center gap-4 content-center m-auto p-0">
+                            <div id="logoPreviewContainer"
+                                class="w-24 h-24 border-2 border-dashed border-gray-300 rounded-2xl flex items-center justify-center overflow-hidden bg-white hover:drop-shadow-sm">
+                                <img id="logoPreview" src="" alt="Logo"
+                                    class="w-full h-full object-cover hidden p-0 m-0">
+                                <i id="logoIcon" class="fa-solid fa-image text-4xl text-gray-300"></i>
+                            </div>
+
+                            <input type="file" id="logoInput" accept="image/*" class="hidden">
+                            <button onclick="document.getElementById('logoInput').click()"
+                                class="px-6 py-3 bg-gray-100 hover:bg-gray-200 rounded-2xl font-medium transition-all">
+                                <i class="fa-solid fa-upload mr-2"></i>Choisir un logo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input_group">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Titre</label>
+                            <input type="text" id="titleInput" value="EMPLOI DU TEMPS"
+                                class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition">
+                        </div>
+                        <div class="input_group">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Semaine</label>
+                            <input type="text" id="weekInput"
+                                class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition"
+                                placeholder="Semaine du 02 au 06 Juin 2026" value="Semaine du">
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-6">
+                        <h3 class="font-semibold text-gray-800 mb-4">Nouvelle journée</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="input_group">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Jour</label>
+                                <input type="text" id="day"
+                                    class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition"
+                                    placeholder="(ex:Lundi)">
+                            </div>
+                            <div class="input_group">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Matin</label>
+                                <input type="text" id="morning" placeholder="(ex : Techweb2)"
+                                    class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition">
+                            </div>
+                            <div class="input_group">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Pause</label>
+                                <input type="text" id="break" value="----"
+                                    class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition">
+                            </div>
+                            <div class="input_group">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Après-midi</label>
+                                <input type="text" id="afternoon" placeholder="(ex : Probabilites)"
+                                    class="w-full px-5 py-3.5 border border-gray-300 rounded-2xl focus:border-blue-600 transition">
+                            </div>
+                        </div>
+
+                        <button onclick="addRow()"
+                            class="mt-6 w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white py-4 rounded-2xl font-semibold text-lg transition-all">
+                            <i class="fa-solid fa-plus mr-2"></i> Ajouter la journée
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-4 px-1">
+                    <h2 class="text-2xl font-semibold text-blue-700">Aperçu Final</h2>
+                    <button onclick="downloadPNG()"
+                        class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-semibold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-download"></i> Exporter PNG
+                    </button>
+                </div>
+
+                <div id="edt" class="preview-container">
+                    <!-- Header avec Logo bien visible -->
+                    <div class="edt-header">
+                        <img id="logoPreviewBig" src="" alt="Logo"
+                            class="w-20 h-20 object-cover rounded-2xl shadow-md hidden">
+                        <div>
+                            <h2 id="titlePreview" class="text-3xl font-bold text-gray-900 mb-3">EMPLOI DU TEMPS</h2>
+                            <p id="weekPreview" class="text-indigo-600 font-medium text-lg">Semaine du ...</p>
+                        </div>
+                    </div>
+
+                    <!-- Tableau -->
+                    <table class="table_edt">
+                        <thead class="thead_edt">
+                            <tr class="tr_edt">
+                                <th>Jour</th>
+                                <th>Matin</th>
+                                <th>Pause</th>
+                                <th>Après-midi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="tbody_edt"></tbody>
+                    </table>
+
+                    <div class="text-center text-xs text-gray-500 mt-10 font-medium">
+                        Administrateur(trice)s du groupe L2 Informatique
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="splash">
+        <div class="content_spash">
+            <div class="logo_app">
+                <img src="assets/templates/logo.jpg" alt="logo" class="logo_photo">
+            </div>
+        </div>
+    </div>
+</body>
+<script src="node_modules/html-to-image/dist/html-to-image.js"></script>
+<script src="src/js/main.js?v=2"></script>
+
+</html>
